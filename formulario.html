@@ -3,47 +3,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario Ingreso</title>
+    <title>Mantenedor de Calificaciones Tributarias - Nuam</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="form-container">
-        <h2>Formulario Ingreso Clientes </h2>
-        <form action="#" method="POST">
-            <div class="form-group">
-                <label for="nombre">Nombre Completo:</label>
-                <input type="text" id="nombre" name="nombre" required>
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Examen final · Prototipo front-end</p>
+            <h1>Mantenedor de Calificaciones Tributarias</h1>
+            <p class="lede">Plataforma Nuam (Bolsa de Santiago, Lima y Colombia) – flujo local por corredor.</p>
+        </div>
+        <div class="pill">Versión demo</div>
+    </header>
+
+    <section class="card">
+        <header class="section-header">
+            <div>
+                <h2>Filtros</h2>
+                <p>Busca calificaciones por mercado, origen y período comercial.</p>
+            </div>
+            <div class="actions-row">
+                <button id="btnBuscar" class="primary">Buscar</button>
+                <button id="btnLimpiar" type="reset">Limpiar</button>
+            </div>
+        </header>
+        <div class="filters-grid">
+            <label class="field">
+                <span>Mercado</span>
+                <select id="filtroMercado">
+                    <option value="">Todos</option>
+                    <option value="Acciones">Acciones</option>
+                    <option value="CFI">CFI</option>
+                    <option value="Fondos Mutuos">Fondos Mutuos</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Origen</span>
+                <select id="filtroOrigen">
+                    <option value="">Todos</option>
+                    <option value="Corredora">Corredora</option>
+                    <option value="Sistema">Sistema</option>
+                    <option value="Archivo">Archivo</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Período comercial</span>
+                <select id="filtroPeriodo">
+                    <option value="">Todos</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                </select>
+            </label>
+        </div>
+    </section>
+
+    <section class="card">
+        <header class="section-header">
+            <div>
+                <h2>Calificaciones cargadas</h2>
+                <p class="muted">Selecciona una fila para modificar o eliminar. La columna <strong>Fuente</strong> indica si proviene del sistema, carga de archivo o ingreso manual.</p>
+            </div>
+            <div class="actions-row">
+                <button id="btnIngresar" class="primary">Ingresar</button>
+                <button id="btnModificar" disabled>Modificar</button>
+                <button id="btnEliminar" class="danger" disabled>Eliminar</button>
+                <button id="btnCargaMasiva">Carga masiva</button>
+            </div>
+        </header>
+        <div class="table-wrapper">
+            <table id="tablaCalificaciones">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Período</th>
+                        <th>Mercado</th>
+                        <th>Instrumento</th>
+                        <th>Fecha pago</th>
+                        <th>Descripción</th>
+                        <th>Secuencia</th>
+                        <th>ISFUT/ISIFT</th>
+                        <th>Origen</th>
+                        <th>Fuente</th>
+                        <th>Factor act.</th>
+                        <th>Factor 8</th>
+                        <th>Factor 9</th>
+                        <th>Factor 10</th>
+                        <th>Factor 11</th>
+                        <th>Factor 12</th>
+                        <th>Factor 13</th>
+                        <th>Factor 14</th>
+                        <th>Factor 15</th>
+                        <th>Factor 16</th>
+                        <th>Factor 17</th>
+                        <th>Factor 18</th>
+                        <th>Factor 19</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="empty">
+                        <td colspan="22">Sin resultados. Usa "Ingresar" o "Carga masiva".</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="formPanel" class="card hidden">
+        <header class="section-header">
+            <div>
+                <h2 id="formTitle">Ingresar calificación</h2>
+                <p>Completa los datos mínimos, ingresa montos y calcula los factores (8 a 19). La suma no debe superar 1.</p>
+            </div>
+            <div class="actions-row">
+                <button id="btnCerrarFormulario" type="button">Cerrar</button>
+            </div>
+        </header>
+        <form id="calificacionForm">
+            <div class="two-column">
+                <label class="field">
+                    <span>Mercado</span>
+                    <select id="mercado" required>
+                        <option value="">Selecciona</option>
+                        <option value="Acciones">Acciones</option>
+                        <option value="CFI">CFI</option>
+                        <option value="Fondos Mutuos">Fondos Mutuos</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Período comercial</span>
+                    <input type="number" id="periodo" min="2000" max="2100" required>
+                </label>
+                <label class="field">
+                    <span>Instrumento</span>
+                    <input type="text" id="instrumento" required>
+                </label>
+                <label class="field">
+                    <span>Secuencia del evento (&gt; 10.000)</span>
+                    <input type="number" id="secuencia" min="10001" required>
+                </label>
+                <label class="field">
+                    <span>Fecha de pago</span>
+                    <input type="date" id="fechaPago" required>
+                </label>
+                <label class="field">
+                    <span>Descripción</span>
+                    <input type="text" id="descripcion" required>
+                </label>
+                <label class="field">
+                    <span>Origen</span>
+                    <select id="origen" required>
+                        <option value="Corredora">Corredora</option>
+                        <option value="Sistema">Sistema</option>
+                        <option value="Archivo">Archivo</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Factor de actualización</span>
+                    <input type="number" step="0.00000001" min="0" max="1" id="factorActualizacion" value="0">
+                </label>
+                <label class="checkbox-field">
+                    <input type="checkbox" id="isfut">
+                    <span>Acogido a ISFUT / ISIFT</span>
+                </label>
+                <label class="checkbox-field">
+                    <input type="checkbox" id="noInscrito">
+                    <span>Instrumento no inscrito</span>
+                </label>
             </div>
 
-            <div class="form-group">
-                <label for="rut">RUT:</label>
-                <div class="rut-dv-group">
-                    <input type="text" id="rut" name="rut" placeholder="Ej: 12345678" maxlength="9" required>
-                    <p>-</p>
-                    <input type="text" id="dv" name="dv" placeholder="K" maxlength="1" required>
-                </div>
-            </div>
-
-            <fieldset class="form-group">
-                <legend>Datos de Dirección</legend>
-                <div class="form-group">
-                    <label for="direccion_calle">Calle:</label>
-                    <input type="text" id="direccion_calle" name="direccion_calle" required>
-                </div>
-                <div class="form-group">
-                    <label for="direccion_numero">Número:</label>
-                    <input type="text" id="direccion_numero" name="direccion_numero" required>
-                </div>
-                <div class="form-group">
-                    <label for="direccion_ciudad">Ciudad:</label>
-                    <input type="text" id="direccion_ciudad" name="direccion_ciudad" required>
+            <fieldset class="sub-card">
+                <legend>Montos (para calcular factores)</legend>
+                <div class="grid-compact" id="montosContainer"></div>
+                <div class="actions-row">
+                    <button type="button" id="btnCalcular">Calcular factores</button>
+                    <button type="button" id="btnLimpiarMontos">Limpiar montos</button>
                 </div>
             </fieldset>
-            <div class="form-group">
-                <input type="button" value="Verificar" id="btnVerificar">
-            </div>
+
+            <fieldset class="sub-card">
+                <legend>Factores (8 decimales)</legend>
+                <p class="muted">Puedes editarlos manualmente. Validaremos que la suma de los factores 8 al 19 sea ≤ 1.</p>
+                <div class="grid-compact" id="factoresContainer"></div>
+                <div class="status" id="factorStatus">Suma de factores 8-19: 0</div>
+            </fieldset>
+
+            <footer class="form-footer">
+                <button type="submit" class="primary" id="btnGuardar">Guardar calificación</button>
+                <button type="button" id="btnResetForm">Cancelar</button>
+            </footer>
         </form>
-    </div>
-<script src="script.js"></script>
+    </section>
+
+    <section id="cargaPanel" class="card hidden">
+        <header class="section-header">
+            <div>
+                <h2>Carga masiva de factores o montos</h2>
+                <p>Sube un archivo CSV con columnas: mercado, periodo, instrumento, origen, fecha_pago, descripcion, secuencia, isfut, factor_actualizacion, factor8...factor19. Actualizaremos registros existentes y agregaremos nuevos.</p>
+            </div>
+            <div class="actions-row">
+                <button id="btnCerrarCarga">Cerrar</button>
+            </div>
+        </header>
+        <div class="upload-box">
+            <input type="file" id="archivoCsv" accept=".csv">
+            <button id="btnSubir">Subir archivo</button>
+        </div>
+        <div id="preview" class="table-wrapper small hidden">
+            <h3>Previsualización</h3>
+            <table>
+                <thead>
+                    <tr id="previewHead"></tr>
+                </thead>
+                <tbody id="previewBody"></tbody>
+            </table>
+        </div>
+        <div id="cargaMensaje" class="status"></div>
+    </section>
+
+    <footer class="page-footer">
+        <p><strong>Consideraciones:</strong> Los datos se almacenan localmente (simula aislamiento por corredor). La suma de factores 8-19 no debe superar 1. Cualquier carga masiva registra la fuente como "Archivo".</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
